@@ -1,8 +1,9 @@
 .skillStack{
     height: auto;
     justify-content: center;
+    align-items: center;
     position: relative;
-    background: linear-gradient(to bottom,#05204A, #274156);
+    background-color: transparent;
 }
 .contain{
     width: 100%;
@@ -16,20 +17,22 @@
 .frontend{
     background-color: transparent;
     border-radius: 10px 10px;
-    width: 400px;
     height: auto;
 }
 .frontend li{
     list-style: none;
+    font-size: 15px;
+    font-weight: bolder;
     border-bottom: 2px solid grey;
 }
 .backend{
     background-color: transparent;
     border-radius: 10px 10px;
-    width: 400px;
     height: auto;
 }
 .backend li{
     list-style: none;
+    font-size: 15px;
+    font-weight: bolder;
     border-bottom: 2px solid grey;
 }

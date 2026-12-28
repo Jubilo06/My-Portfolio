@@ -1,19 +1,46 @@
-
-body{
-  background: linear-gradient(to bottom, #032B44,#212121) ;
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100%;
+:root {
+  /* Lifted from flat pitch black to rich deep twilight */
+  --bg-dark: #0b0f19;
+  --card-bg: rgba(20, 28, 46, 0.75);
+  --accent-cyan: #00f2fe;
+  --accent-purple: #4facfe;
+  --accent-glow: #6366f1;
+  --text-primary: #f8fafc;
+  --text-muted: #cbd5e1; /* Boosted from dim #94a3b8 */
 }
-html{
-  scroll-behavior: auto;
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', sans-serif;
   overflow-x: hidden;
 }
-* {
-  box-sizing: border-box;
+
+/* Lighter, richer ambient gradient */
+.ambient-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  background: 
+    radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(0, 242, 254, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(14, 20, 35, 0.8) 0%, transparent 100%);
 }
-#root {
-  width: 100%;
-  min-height: 100vh; /* Use min-height to allow content to grow */
+
+.grid-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 55px 55px;
 }

@@ -1,11 +1,11 @@
 .wrapper{
-    background: linear-gradient(to bottom, #032B44,#212121);
+    background-color:#000000; 
     border-radius: 10px;
     align-self: center;
     justify-self: center;
 }
 .logoStack{
-    background: linear-gradient(to right, #032B44,#212121,#FFC000 );
+    background: linear-gradient(to right, #000000,#212121,#FFC000 );
     justify-content: center;
     align-items: center;
 }
@@ -15,7 +15,7 @@
     text-decoration: none;
 }
 .link{
-    font: 20px sans-serif;
+    font: sans-serif;
     text-decoration: none;
     color: ivory;
  
@@ -23,6 +23,7 @@
 .link:hover{
     border-bottom: 1px solid white;
     transform: translateY(-5px);
+    cursor: pointer;
 }
 .logoStack svg {
 	font-family: "Konkhmer Sleokchher", sans-serif;

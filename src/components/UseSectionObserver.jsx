@@ -1,24 +1,49 @@
-import { useEffect, useContext } from 'react';
+import { useEffect } from 'react';
 import { useInView } from 'react-intersection-observer';
 import { Stack } from '@mui/material';
-import { Usercontext } from './UserProvider';
- const UseSectionObserver = ({children, id}) => {
-    const{setActivesection}= useContext(Usercontext);
-    const { ref, inView } = useInView({
-      triggerOnce:true,
-      threshold: 0.5, // Adjust this value to your preference
-    });
+import React from 'react';
+
+// The function definition is at the top level, as it should be.
+const UseSectionObserver = ({ children, id, onInView, isFirstSection = false, isLastSection = false }) => {
   
-    useEffect(() => {
-      if (inView) {
-        setActivesection(id);
-      }
-    }, [inView, id, setActivesection]);
+  let options = {};
+
+  // This `if/else if/else` block is correctly placed INSIDE the component function.
+  if (isFirstSection) {
+    options = {
+      threshold: 0.6,
+    };
+  } 
+  else if (isLastSection) {
+    options = {
+      threshold: 0.7,
+    };
+  }
+  else {
+    options = {
+      rootMargin: '-20% 0px -70% 0px',
+      threshold: 0,
+    };
+  }
+
+  // This hook call is correctly placed INSIDE the component function.
+  const { ref, inView } = useInView(options);
+
+  // This useEffect is also correctly placed INSIDE the component function.
+  useEffect(() => {
+    if (inView) {
+      onInView(id);
+    }
+  }, [inView, id, onInView]);
+
+  // The return statement is the last thing INSIDE the component function.
   
-    return (
-      <Stack ref={ref} id={id}>
-        {children}
-      </Stack>
-    ); // The hook returns the ref to be used by the component
-  };
-  export default UseSectionObserver;
+  return (
+    <Stack ref={ref} id={id} sx={{  justifyContent:'center', alignItems:'center' }}>
+      {children}
+    </Stack>
+  );
+};
+
+// The export is at the top level, after the component is defined.
+export default UseSectionObserver;

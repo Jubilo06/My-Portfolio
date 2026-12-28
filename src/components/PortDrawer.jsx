@@ -1,66 +1,177 @@
-import React from 'react'
-import Nav from './Nav';
-import MobileDrawer from './MobileDrawer'
-import { Button, Drawer, IconButton,Stack } from '@mui/material';
-import MenuIcon from '@mui/icons-material/Menu'
-import CloseIcon from '@mui/icons-material/Close'
-import styles from './Nav.module.css'
-import { useState, useContext } from 'react';
-import { Usercontext } from './UserProvider';
+import React, { useState } from "react";
+import {
+  Box,
+  Stack,
+  Typography,
+  IconButton,
+  Drawer,
+  ButtonBase,
+} from "@mui/material";
+import MenuIcon from "@mui/icons-material/Menu";
+import Nav from "./Nav";
+import MobileDrawer from "./MobileDrawer";
 
-function PortDrawer() {
-    const [open, setOpen] = useState(false);
-    const {activesection }=useContext(Usercontext);
-    
-    return (
-        <Stack className={styles.NavStack} width={{xs:"100%", sm:"100%", md:"100%"}}   p={{xs:2}}  paddingLeft={{xs:0}} paddingTop={{xs:0}} sx={{position:{xs:'fixed', sm:'fixed'}, top:{xs:0, sm:0}}} >
-            <Stack direction='row' display={{sm:'none'}} justifySelf={{xs:"center"}} width={{xs:"100%", sm:"100%", md:"100%"}} alignSelf={{xs:"center"}} sx={{background:'red'}}>
-                <Stack>
-                    <IconButton 
-                        variant="text"
-                        onClick={()=>setOpen(true)}
-                        sx={{ display: { xs: "block", sm: "block", md:'none',lg:'none' }, marginTop:'20px' }}
-                    >
-                        <MenuIcon htmlColor='ivory' />
-                    </IconButton>
-                </Stack>
-                <Stack className={styles.logoStacking} flexGrow={{xs:1}} justifySelf={{xs:'center', sm:'center', md:'center'}} width={{xs:"initial", sm:40}} alignSelf={{xs:"center", sm:'center', md:'center'}} sx={{ display: { xs: "flex", sm: "none", md:'none',lg:'none' } }} >
-                    <svg >
-                        <text x="52%" y="15%" dy=".95em" text-anchor="middle">
-                                jubilo
-                        </text>
-                    </svg>
-                </Stack>
-            </Stack>
-            
-            
-            <Stack justifySelf={{xs:'center'}} alignSelf={{xs:"center"}} sx={{background:'background: linear-gradient(to bottom, #032B44,#212121)'}} >
-                <Drawer
-                    open={open}
-                    anchor='left'
-                    onClose={()=>setOpen(false)}
-                    sx={{
-                    display: { xs: "inherit", sm: "none" },}}
-                    
-                >
-                    <Stack direction='row' width='100%'>
-                        <Stack><MobileDrawer open={open} setOpen={setOpen} /></Stack>
-                        <Stack height={{xs:"100%"}} flexGrow={1} sx={{background: 'linear-gradient(to bottom, #032B44,#212121)'}}>
-                            <IconButton
-                                variant="text"
-                                onClick={()=>setOpen(false)}
-                                sx={{ display: { xs: "block", sm: "none", md:'none',lg:'none' }, marginTop:'20px' }}
-                            >
-                                <CloseIcon htmlColor='white' fontSize='large' />
-                            </IconButton>
-                        </Stack>
-                    </Stack>
-                    
-                </Drawer>
-            </Stack>
-            <Nav sx={{display: { xs: "none",sm:"inherit" }, position:{xs:'initial', sm:'sticky'},top:{xs:'initial', sm:0}}}/>
+function PortDrawer({ sections }) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      {/* ========================================================
+          MOBILE & TABLET TOP BAR (Visible on xs and sm screens)
+      ========================================================= */}
+      <Box
+        component="header"
+        sx={{
+          display: { xs: "flex", md: "none" },
+          alignItems: "center",
+          justifyContent: "space-between",
+          position: "fixed",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "68px",
+          px: { xs: 2.5, sm: 4 },
+          zIndex: 1200,
+          background: "rgba(11, 15, 25, 0.8)",
+          backdropFilter: "blur(16px)",
+          borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
+          boxShadow: "0 10px 30px -10px rgba(0, 0, 0, 0.5)",
+          boxSizing: "border-box",
+        }}
+      >
+        {/* Brand Logo */}
+        <ButtonBase
+          onClick={() => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: 1.2,
+            borderRadius: "8px",
+            p: 0.5,
+          }}
+        >
+          <Box
+            sx={{
+              width: 9,
+              height: 9,
+              borderRadius: "50%",
+              bgcolor: "#00f2fe",
+              boxShadow: "0 0 10px #00f2fe",
+            }}
+          />
+          <Typography
+            sx={{
+              fontFamily: "'Syne', sans-serif",
+              fontWeight: 800,
+              fontSize: "20px",
+              letterSpacing: "-0.02em",
+              color: "#ffffff",
+              textTransform: "uppercase",
+            }}
+          >
+            Jubilo<span style={{ color: "#00f2fe" }}>.</span>
+          </Typography>
+        </ButtonBase>
+
+        {/* Right Action: Availability Pulse + Menu Button */}
+        <Stack direction="row" alignItems="center" spacing={1.5}>
+          {/* Subtle Online Pulse */}
+          <Box
+            sx={{
+              display: { xs: "none", sm: "flex" },
+              alignItems: "center",
+              gap: 1,
+              px: 1.5,
+              py: 0.6,
+              borderRadius: "16px",
+              background: "rgba(34, 197, 94, 0.1)",
+              border: "1px solid rgba(34, 197, 94, 0.25)",
+            }}
+          >
+            <Box
+              sx={{
+                width: 6,
+                height: 6,
+                borderRadius: "50%",
+                bgcolor: "#22c55e",
+                boxShadow: "0 0 8px #22c55e",
+              }}
+            />
+            <Typography sx={{ fontSize: "11px", fontWeight: 700, color: "#86efac" }}>
+              Available
+            </Typography>
+          </Box>
+
+          {/* Hamburger Menu Toggle */}
+          <IconButton
+            onClick={() => setOpen(true)}
+            aria-label="Open Navigation Menu"
+            sx={{
+              color: "#ffffff",
+              p: 1,
+              borderRadius: "12px",
+              background: "rgba(255, 255, 255, 0.05)",
+              border: "1px solid rgba(255, 255, 255, 0.12)",
+              transition: "all 0.25s ease",
+              "&:hover": {
+                background: "rgba(0, 242, 254, 0.12)",
+                borderColor: "rgba(0, 242, 254, 0.4)",
+                color: "#00f2fe",
+              },
+            }}
+          >
+            <MenuIcon sx={{ fontSize: 24 }} />
+          </IconButton>
         </Stack>
-    );
-}; 
+      </Box>
 
-export default PortDrawer
+      {/* ========================================================
+          SLIDE-OUT MOBILE DRAWER
+      ========================================================= */}
+      <Drawer
+        anchor="left"
+        open={open}
+        onClose={() => setOpen(false)}
+        ModalProps={{ keepMounted: true }}
+        PaperProps={{
+          sx: {
+            background: "transparent",
+            boxShadow: "none",
+            border: "none",
+          },
+        }}
+        sx={{
+          display: { xs: "block", md: "none" },
+          zIndex: 1300,
+          "& .MuiBackdrop-root": {
+            backdropFilter: "blur(10px)",
+            backgroundColor: "rgba(5, 8, 17, 0.75)",
+          },
+        }}
+      >
+        <MobileDrawer open={open} setOpen={setOpen} />
+      </Drawer>
+
+      {/* ========================================================
+          DESKTOP NAVIGATION (Rendered on md screens and above)
+      ========================================================= */}
+      <Box
+        component="header"
+        sx={{
+          display: { xs: "none", md: "block" },
+          position: "fixed",
+          top: 0,
+          left: 0,
+          width: "100%",
+          zIndex: 1200,
+        }}
+      >
+        <Nav sections={sections} />
+      </Box>
+    </>
+  );
+}
+
+export default PortDrawer;

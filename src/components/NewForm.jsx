@@ -53,7 +53,7 @@ function NewForm() {
                 </Stack>
                 <Stack xs={12} sm={6} md={8}>
                     <Stack className={styles.FormStack} padding={2}>
-                        <form onSubmit={handleSubmit}>
+                        <form onSubmit={handleSubmit} action="https://formspree.io/f/{xkgrorpk}" method="post">
                             <Stack direction='column' spacing={4}>
                                 <Stack direction='column' spacing={1}>
                                     <Stack>

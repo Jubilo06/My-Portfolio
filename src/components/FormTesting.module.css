@@ -2,7 +2,7 @@
 .wrapper{
     width: 100%;
     height: auto;
-    background: linear-gradient(to bottom, #3C1518,#2E2C2F);
+    background-color: transparent;
     justify-self: center;
     align-self: center;
     border: 1px solid rgba(147, 162, 233, 0.25);
@@ -11,27 +11,30 @@
 .typo{
     text-align: left;
     width: 100%;
-    color: #ECFFDC;
+    color: white;
     background-color: transparent;
 }
 .submitButton{
-    width: 100px;
-    height: 30px;
+    width: 150px;
+    height: 60px;
     text-align: center;
-    border-radius: 8px 6px;
+    font-weight: bold;
+    border-radius: 8px 8px;
     background-color: #FAF9F6;
     justify-self: center;
     align-self: center;
-    color: #023020;
+    font-size: 25px;
+    color: #000000;
     cursor: pointer;
 }
 .FormStack{
     height: 250px;
     justify-content: center; 
     align-items: center;
-    background-color: ivory;
-    border: 1px solid orangered;
-    border-radius: 20px;
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border: 1px solid #023020;
+    border-radius: 2px;
     position: relative;
     align-self: center;
     

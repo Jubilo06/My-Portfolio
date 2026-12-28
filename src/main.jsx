@@ -1,4 +1,5 @@
 import { StrictMode } from 'react'
+import React from 'react';
 import { createRoot } from 'react-dom/client'
 import '@mui/material/styles';
 import './index.css';

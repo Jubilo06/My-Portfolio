@@ -5,7 +5,7 @@
     justify-self: center;
     align-self: center;
     position: relative;
-    background: linear-gradient(to bottom,#0E0E52, #0E1428);
+    background-color: white;
 }
 .aboutme{
     width: 600px;
@@ -17,7 +17,7 @@
 
 .intro {
     text-align: center;
-    background: linear-gradient(to right, #FFBF00, #F5F5DC, #FFFF00);
+    background: linear-gradient(to right, #FFBF00, #000510, #FFFF00);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -42,7 +42,7 @@
 .writeupWord{
     font-family: 'Courier New', Courier, monospace;
     text-align: center;
-    color: ivory;
+    color: white;
     font-size: 18px;
     font-weight: bolder;
 }
@@ -52,7 +52,8 @@
     border: 1px solid silver;
     height: 200px;
     position: relative;
-    border-radius: 10px 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 10px 10px;
     -webkit-animation: bounce-in-left 1.1s both;
 	        animation: bounce-in-left 1.1s both;
 }
@@ -194,40 +195,126 @@
       opacity: 1;
     }
   }
-  .typewriter {
-  display: inline-block; /* Makes the container only as wide as its content */
-   background: linear-gradient(to right, #FFBF00, #F5F5DC, #FFFF00);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+
+.typewriterCon {
+        padding: 20px;
+        background: linear-gradient(to right, #FFBF00, #000510, #FFFF00);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: linear-gradient(to right, red, #000510, #FFFF00) ;
+        background-color: white; 
+        border-radius: 8px; 
+        width: 80%;
+}
+.typewriter{
+        display: block;
+        overflow: hidden;
+        white-space: nowrap;
+        margin: 10px 0;
+        position: relative;
+        height: 1.5em;
+
+}
+spany {
+        display: inline-block;
 }
 
-/* The typing animation */
-.typewritertext{
-  overflow: hidden; /* Ensures the content is not revealed until the animation */
-  border-right: .15em solid orange; /* The typwriter cursor */
-  white-space: nowrap; /* Keeps the content on a single line */
-  margin: 0 auto; /* Gives that scrolling effect as the typing happens */
-  letter-spacing: .15em; /* Adjust as needed */
-  font-family: monospace;
-  font-size: 2rem;
-  
-  /* The important animation properties */
-  animation: 
-    typing 3.5s steps(31, end),
-    blink-caret .75s step-end infinite;
+
+ /* .first{
+        width: 0;
+        font-weight: bolder;
+        font-family: Bonny;
+        overflow: hidden;
+        animation: 
+        typing 5s steps(17) infinite,
+        blink-caret 0.75s step-end infinite 3s;
+        
 }
 
-/* The typing effect */
+.second{
+        width: 0;
+        font-weight: bolder;
+        overflow: hidden;
+        animation: 
+        typing 10s steps(22) 11s infinite,
+        blink-caret 0.75s step-end 2s infinite;
+        
+}
 @keyframes typing {
-  from { width: 0 }
-  to { width: 100% }
+        0% { width: 0 }
+        50% { width: 100% }
+        70% { width: 100% }
+        100% { width: 0 }
+}
+@keyframes blink-caret {
+        from, to { border-color: transparent }
+        50% { border-color: #000 }
+}
+.cursor {
+            animation: blink-caret 0.75s step-end infinite;
+} */
+/* The parent container that orchestrates the entire sequence */
+.typing-container {
+  /* This ensures the child animations can be timed correctly */
+  display: inline-block; 
 }
 
-/* The typewriter cursor effect */
-@keyframes blink-caret {
-  from, to { border-color: transparent }
-  50% { border-color: orange; }
+/* Base styles for both lines of text */
+.first, .second {
+  overflow: hidden;         /* The 'reveal' mechanism */
+  white-space: nowrap;      /* Keeps the text on a single line */
+  width: 0;                 /* Initially hidden */
+  border-right: 3px solid transparent; /* The blinking cursor */
+  font-family: 'Courier New', Courier, monospace; /* Monospaced font works best */
+  font-size: 2em;
+  font-weight: bolder;
 }
+
+/* Animation for the FIRST line */
+.first {
+  animation: 
+    animated-text1 12s steps(17) infinite,
+    animated-cursor 1s step-end infinite;
+}
+
+/* Animation for the SECOND line */
+.second {
+  animation: 
+    animated-text2 12s steps(19) infinite,
+    animated-cursor 1s step-end infinite;
+}
+
+/* A container-level animation to HIDE everything at the end */
+
+@keyframes animated-text1 {
+  /* Types out between 0% and 25% */
+  0% { width: 0; }
+  25% { width: 10.2em; } /* Adjust width to fit text */
+
+  /* Stays visible until 75% */
+  75% { width: 10.2em; }
+
+  /* Erases between 75% and 90% */
+  90% { width: 0; }
+
+  /* Stays hidden until the loop repeats */
+  100% { width: 0; }
+}
+
+/* Keyframes for the second line's animation */
+@keyframes animated-text2 {
+  /* Stays hidden for the first 25% while line 1 types */
+  0% { width: 0; }
+  25% { width: 0; }
+
+  /* Types out between 25% and 50% */
+  50% { width: 13.2em; } /* Adjust width to fit text */
   
-  
-  
+  /* Stays visible until 65% */
+  65% { width: 13.2em; }
+
+  /* Erases between 65% and 75% (before line 1 starts erasing) */
+  75% { width: 0; }
+
+  /* Stays hidden until the loop repeats */
+  100% { width: 0; }
+}
