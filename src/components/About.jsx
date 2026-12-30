@@ -11,6 +11,7 @@ import DownloadIcon from "@mui/icons-material/Download";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import port from "../assets/port.png";
+import resume from "../assets/resume.pdf";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -392,33 +393,33 @@ function About() {
               </Button>
 
               <Button
-                variant="outlined"
-                component="a"
-                href="/resume.pdf"
-                target="_blank"
-                startIcon={<DownloadIcon />}
-                sx={{
-                  px: 4,
-                  py: 1.5,
-                  borderRadius: "12px",
-                  fontSize: "13px",
-                  fontWeight: 700,
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
-                  color: "#ffffff",
-                  borderColor: "rgba(255, 255, 255, 0.25)",
-                  backgroundColor: "rgba(255, 255, 255, 0.05)",
-                  backdropFilter: "blur(8px)",
-                  "&:hover": {
-                    borderColor: "#38bdf8",
-                    backgroundColor: "rgba(56, 189, 248, 0.1)",
-                    color: "#38bdf8",
-                    transform: "translateY(-2px)",
-                  },
-                }}
-              >
-                Download CV
-              </Button>
+  variant="outlined"
+  component="a"
+  href={resume}
+  download="Amusan-Temiloluwa-CV.pdf"
+  startIcon={<DownloadIcon />}
+  sx={{
+    px: 4,
+    py: 1.5,
+    borderRadius: "12px",
+    fontSize: "13px",
+    fontWeight: 700,
+    letterSpacing: "0.08em",
+    textTransform: "uppercase",
+    color: "#ffffff",
+    borderColor: "rgba(255, 255, 255, 0.25)",
+    backgroundColor: "rgba(255, 255, 255, 0.05)",
+    backdropFilter: "blur(8px)",
+    "&:hover": {
+      borderColor: "#38bdf8",
+      backgroundColor: "rgba(56, 189, 248, 0.1)",
+      color: "#38bdf8",
+      transform: "translateY(-2px)",
+    },
+  }}
+>
+  Download CV
+</Button>
             </Stack>
           </Box>
         </Grid>
