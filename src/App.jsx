@@ -11,7 +11,7 @@ import Projects from "./components/Projects";
 import FormTesting from "./components/FormTesting";
 import UseSectionObserver from "./components/UseSectionObserver";
 import { UserProvider } from "./components/UserProvider";
-import "./app.css";
+import "./App.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
